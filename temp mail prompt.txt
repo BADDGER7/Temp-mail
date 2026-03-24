@@ -1,0 +1,270 @@
+You are a senior full-stack software engineer and secure web application architect.
+
+Build a COMPLETE, FULLY WORKING Temporary Email Web Application for personal use using the public API from 1secmail.com.
+
+The application must include a fully functional FRONTEND and BACKEND and must be production-ready with working code, folder structure, setup instructions, and security considerations.
+
+UI DESIGN REQUIREMENTS (IMPORTANT)
+
+The UI must closely replicate a hacker / terminal tool interface like the screenshot.
+
+Visual requirements:
+
+- Pure black background (#000000)
+- Neon green text (#00ff88)
+- Thin neon green borders
+- Monospace font (JetBrains Mono or Fira Code)
+- Centered terminal window container
+- Fake terminal title bar with 3 colored circles
+- Section titles formatted like:
+
+[1] EMAIL ADDRESS
+[2] INBOX
+[3] EMAIL VIEWER
+[4] CONTROLS
+
+Buttons must look like terminal commands:
+transparent background
+green outline
+uppercase monospace text
+hover glow effect
+
+The interface must look like a CLI tool embedded in a webpage.
+
+Do not output pseudo code. Output REAL working code.
+
+-----------------------------------------------------
+
+CORE FEATURES
+
+1. No Login System
+The service must work instantly with no authentication or accounts.
+
+2. Temporary Email Address
+Generate an email address automatically using the 1secmail API.
+
+The email address must:
+- Automatically expire after 10 minutes
+- Automatically generate a new email address after expiration
+- Allow the user to manually generate a new address
+
+3. Inbox System
+Display received emails in an inbox panel.
+
+Features:
+- Auto refresh inbox every 5 seconds
+- Manual refresh button
+- Show sender
+- Show subject
+- Show received time
+
+4. OTP / Code Detection
+Automatically detect OTP or verification codes inside received messages.
+
+Detect patterns like:
+- 4 digit codes
+- 6 digit codes
+- verification codes
+- security codes
+- OTP messages
+
+When detected:
+- highlight the code
+- show a COPY button
+- allow one-click copying
+
+5. Mail Management
+
+The interface must include buttons for:
+
+- Copy email address
+- Generate new email address
+- Delete current mailbox
+- Refresh inbox manually
+
+When mailbox is deleted:
+- all emails are discarded
+- a new email address is generated
+
+6. No Email Storage
+
+The application must NOT store emails permanently.
+
+Emails should:
+- only exist temporarily in memory
+- disappear when the mailbox expires
+- disappear when user deletes mailbox
+
+7. Save Email
+
+Allow the user to download any message as:
+
+.eml file
+
+Include full headers and body.
+
+8. Dark Mode / Light Mode Toggle
+
+Add a toggle button that switches between:
+
+Dark Mode
+Light Mode
+
+Persist user preference in localStorage.
+
+9. Auto Refresh System
+
+The inbox must automatically refresh every 5 seconds to check for new messages using the API.
+
+10. Manual Refresh Button
+
+Include a button labeled:
+
+[REFRESH INBOX]
+
+-----------------------------------------------------
+
+TECH STACK REQUIREMENTS
+
+Backend:
+Python 3.10+
+Flask
+
+Frontend:
+HTML
+CSS
+Vanilla JavaScript
+
+External API:
+1secmail.com API
+
+-----------------------------------------------------
+
+API ENDPOINTS
+
+Generate mailbox
+
+https://www.1secmail.com/api/v1/?action=genRandomMailbox&count=1
+
+Get messages
+
+https://www.1secmail.com/api/v1/?action=getMessages&login={login}&domain={domain}
+
+Read message
+
+https://www.1secmail.com/api/v1/?action=readMessage&login={login}&domain={domain}&id={id}
+
+-----------------------------------------------------
+
+PROJECT STRUCTURE
+
+Return the project structured like this:
+
+temp-mail/
+│
+├── app.py
+├── requirements.txt
+│
+├── templates/
+│   └── index.html
+│
+├── static/
+│   ├── style.css
+│   └── app.js
+│
+└── README.md
+
+-----------------------------------------------------
+
+BACKEND REQUIREMENTS
+
+Flask must provide endpoints for:
+
+/generate-email
+/get-inbox
+/read-email
+/download-email
+/delete-mailbox
+
+Backend must:
+- communicate with the 1secmail API
+- return JSON responses
+- detect OTP codes in message body
+- generate .eml files dynamically
+
+-----------------------------------------------------
+
+FRONTEND REQUIREMENTS
+
+UI must contain these sections:
+
+[1] EMAIL ADDRESS
+Display generated email
+Buttons:
+COPY
+NEW EMAIL
+DELETE
+
+[2] INBOX
+List received emails
+Columns:
+Sender
+Subject
+Time
+Open
+
+[3] EMAIL VIEWER
+Show message content
+Highlight OTP codes
+Add COPY CODE button
+
+[4] CONTROLS
+REFRESH INBOX
+AUTO REFRESH STATUS
+SAVE EMAIL (.eml)
+
+-----------------------------------------------------
+
+SECURITY REQUIREMENTS
+
+- No persistent storage
+- Input validation
+- Sanitize HTML email content
+- Prevent XSS
+- Prevent API abuse with basic rate limiting
+
+-----------------------------------------------------
+
+OUTPUT FORMAT
+
+First provide a short architecture explanation.
+
+Then output FULL CODE for each file:
+
+app.py
+requirements.txt
+templates/index.html
+static/style.css
+static/app.js
+README.md
+
+All code must be fully working.
+
+Do not skip any file.
+Do not summarize code.
+Output the complete project.
+
+-----------------------------------------------------
+
+IMPORTANT
+
+Ensure the application works immediately after running:
+
+pip install -r requirements.txt
+python app.py
+
+Then open:
+
+http://127.0.0.1:5000
+
+The inbox must function correctly and fetch emails from the 1secmail API.
